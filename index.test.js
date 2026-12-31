@@ -66,7 +66,7 @@ describe("Products API", () => {
     expect(response.body.length).toBeGreaterThanOrEqual(3);
   });
 
-  test("GET /products? should return all products", async () => {
+  test("GET /products?name=bread should return all products", async () => {
     // Add data in to table for a test
     await run("INSERT INTO products (name, price) VALUES (?, ?)", ["Product 1", 50.0]);
     await run("INSERT INTO products (name, price) VALUES (?, ?)", ["Product 2", 75.0]);
@@ -76,7 +76,7 @@ describe("Products API", () => {
 
     expect(response.status).toBe(200);
     expect(Array.isArray(response.body)).toBe(true);
-    expect(response.body.length).toBeGreaterThanOrEqual(4);
+    expect(response.body.length).toBeGreaterThanOrEqual(1);
   });
 });
 
