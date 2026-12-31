@@ -1,0 +1,36 @@
+name: CI self-hosted
+
+on:
+#   push:
+#     branches: [main]
+#   pull_request:
+#     branches: [main]
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: [self-hosted, macOS, ARM64]
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Display runner information
+        run: |
+                  echo "Runner name: $RUNNER_NAME"
+                  echo "Operating system: $RUNNER_OS"
+                  echo "Architecture: $RUNNER_ARCH"
+                  hostname
+                  uname -m
+                  pwd
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+  
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run Tests
+        run: npm test -- --ci

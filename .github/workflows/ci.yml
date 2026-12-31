@@ -22,9 +22,6 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
-        
-      - name: Build application package
-        run: npm pack
 
       - name: Run Tests
         run: npm test -- --ci
