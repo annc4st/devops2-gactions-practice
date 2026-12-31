@@ -1,4 +1,6 @@
-# Description
+# Node.js rest api
+
+[![CI self-hosted](https://github.com/annc4st/devops2-gactions-practice/actions/workflows/ci_self-hosted.yml/badge.svg?branch=main)](https://github.com/annc4st/devops2-gactions-practice/actions/workflows/ci_self-hosted.yml)
 
 This project is the Node.js backend part of an educational  project. It provides connection to DB, implements CRUD operations and sends responses to requests. 
 ## Setup
