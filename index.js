@@ -54,6 +54,11 @@ app.post("/products", (req, res) => {
     });
   });
 });
+// home route
+app.get("/", (req, res) => {
+
+  res.send("Welcome to the Products API");
+});
 
 // READ all
 app.get("/products", (req, res) => {
