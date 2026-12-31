@@ -168,7 +168,6 @@ function createApp(db) {
 
   //  contact route
   app.get("/contact", (req, res) => {
-
     res.send("Contact us");
   });
 

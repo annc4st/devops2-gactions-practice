@@ -132,3 +132,21 @@ describe("Product filters", () => {
     expect(response.body.error).toEqual(expect.any(String));
   });
 });
+
+describe("Home route", () => {
+  test("GET / should return welcome message", async () => {
+    const response = await request(app).get("/");
+
+    expect(response.status).toBe(200);
+    expect(response.text).toBe("Welcome to the Products API");
+  });
+});
+
+describe("Contacts route", () => {
+  test("GET /contact should return contact message", async () => {
+    const response = await request(app).get("/contact");
+
+    expect(response.status).toBe(200);
+    expect(response.text).toBe("Contact us");
+  });
+});
