@@ -135,3 +135,9 @@ app.delete("/products/:id", (req, res) => {
     });
   });
 });
+
+//  contact route
+app.get("/contact", (req, res) => {
+
+  res.send("Contact us");
+});
